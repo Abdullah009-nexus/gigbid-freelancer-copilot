@@ -28,8 +28,14 @@ dev = [
   "ruff==0.14.3",
 ]
 
+[project.scripts]
+gigbid-portfolio-mcp = "mcp_servers.portfolio.server:main"
+
 [tool.setuptools.packages.find]
 include = ["apps*", "agent*", "mcp_servers*", "rag*", "worker*", "evals*"]
+
+[tool.setuptools.package-data]
+"mcp_servers.portfolio" = ["portfolio.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

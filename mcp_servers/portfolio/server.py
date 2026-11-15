@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -9,12 +10,23 @@ from mcp.types import ToolAnnotations
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PORTFOLIO_PATH = ROOT / "data" / "portfolio.json"
+DEFAULT_PORTFOLIO_PATH = ROOT / "data" / "portfolio.json"
+PACKAGED_PORTFOLIO_PATH = Path(__file__).with_name("portfolio.json")
 mcp = FastMCP("gigbid-portfolio")
 
 
 def _portfolio() -> dict[str, Any]:
-    with PORTFOLIO_PATH.open(encoding="utf-8") as file:
+    configured_path = Path(
+        os.environ.get(
+            "GIGBID_PORTFOLIO_PATH",
+            str(
+                DEFAULT_PORTFOLIO_PATH
+                if DEFAULT_PORTFOLIO_PATH.exists()
+                else PACKAGED_PORTFOLIO_PATH
+            ),
+        )
+    )
+    with configured_path.open(encoding="utf-8") as file:
         payload = json.load(file)
     if not isinstance(payload, dict) or not isinstance(payload.get("case_studies"), list):
         raise ValueError("Portfolio data must contain a case_studies array")
@@ -122,5 +134,9 @@ def answer_screening_question(question: str) -> str:
     )
 
 
-if __name__ == "__main__":
+def main() -> None:
     mcp.run()
+
+
+if __name__ == "__main__":
+    main()

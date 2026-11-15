@@ -20,6 +20,14 @@ GigBid is a local-first freelancer copilot for reviewing work opportunities and 
 
 The GigSim starter kit was not present when this project was created. Its adapter boundary is isolated, but an actual simulator connection requires its documented API contract and credentials. See [the architecture overview](docs/ARCHITECTURE.md), [tool inventory](docs/TOOLS.md), [data card](docs/DATA_CARD.md), and [runbook](docs/RUNBOOK.md).
 
+## Submission documents
+
+- [AI usage disclosure](docs/AI_USAGE.md)
+- [Interim R&D and implementation report (Markdown)](docs/submission/RD_REPORT.md)
+- [Portfolio MCP server usage and `uvx` install instructions](mcp_servers/portfolio/README.md)
+
+The attached PDF is an interim status report, not a completed R&D report with experimental results. There is no deployed application URL or reviewer login for this MVP.
+
 ## Features in the demo
 
 - Browse, search, and filter fictional marketplace opportunities.
@@ -73,6 +81,8 @@ python -m mcp_servers.workspace.server
 ```
 
 These are local stdio MCP servers. HTTP transport, per-user authentication, and external tool providers are not configured yet.
+
+The Portfolio MCP server also has a [standalone usage guide](mcp_servers/portfolio/README.md) with a `uvx` command that installs from this repository's public GitHub URL.
 
 ## Development checks
 
