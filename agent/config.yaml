@@ -1,0 +1,21 @@
+profiles:
+  open:
+    provider: ollama
+    base_url: ${OLLAMA_BASE_URL}
+    nodes:
+      scout: qwen2.5:3b
+      job_analyst: qwen2.5:3b
+      risk_assessor: qwen2.5:3b
+      fit_matcher: qwen2.5:3b
+      proposal_writer: qwen2.5:7b
+  paid:
+    provider: openai
+    nodes:
+      scout: gpt-4o-mini
+      job_analyst: gpt-4o-mini
+      risk_assessor: gpt-4o-mini
+      fit_matcher: gpt-4o-mini
+      proposal_writer: gpt-4o
+marketplace:
+  adapter: ${MARKETPLACE_ADAPTER}
+  allow_live_submission: false

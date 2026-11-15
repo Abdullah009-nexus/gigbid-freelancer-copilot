@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gigbid"
+version = "0.1.0"
+description = "Local-first freelancer copilot for marketplace job discovery and grounded proposal drafts"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.121.0",
+  "uvicorn[standard]==0.38.0",
+  "pydantic==2.12.3",
+  "pydantic-settings==2.11.0",
+  "langgraph==1.0.2",
+  "langchain-mcp-adapters==0.2.1",
+  "mcp==1.21.0",
+  "sqlalchemy==2.0.44",
+  "redis==6.4.0",
+  "httpx==0.28.1",
+  "python-dotenv==1.1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.4.2",
+  "ruff==0.14.3",
+]
+
+[tool.setuptools.packages.find]
+include = ["apps*", "agent*", "mcp_servers*", "rag*", "worker*", "evals*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

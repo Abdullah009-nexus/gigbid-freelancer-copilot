@@ -1,0 +1,39 @@
+name: GigBid CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install Python dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Install web dependencies
+        working-directory: apps/web
+        run: npm ci
+      - name: Python tests
+        run: python -m pytest
+      - name: Python lint
+        run: python -m ruff check apps agent mcp_servers tests evals
+      - name: Web production build
+        working-directory: apps/web
+        run: npm run build
+      - name: Web dependency audit
+        working-directory: apps/web
+        run: npm audit
